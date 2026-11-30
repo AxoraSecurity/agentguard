@@ -1,0 +1,46 @@
+{
+  "manifest_version": "0.3",
+  "name": "agentguard",
+  "display_name": "Axora AgentGuard",
+  "version": "1.2.7",
+  "icon": "icon.png",
+  "description": "Local guard for AI agents: AgentGuard DeepScan, runtime evaluation, and a local audit log.",
+  "long_description": "Axora AgentGuard is the local guard for AI agents. It scans components with AgentGuard DeepScan, evaluates runtime actions, and keeps a local audit log. An action decision is allow, require approval, or block.",
+  "author": {
+    "name": "Axora Security",
+    "url": "https://github.com/AxoraSecurity"
+  },
+  "homepage": "https://github.com/AxoraSecurity/agentguard",
+  "documentation": "https://github.com/AxoraSecurity/agentguard#readme",
+  "support": "https://github.com/AxoraSecurity/agentguard/issues",
+  "privacy_policies": ["https://agentguard.axorasecurity.com/privacy"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AxoraSecurity/agentguard"
+  },
+  "license": "MIT",
+  "keywords": ["security", "ai-agent", "scanner", "trust-registry", "mcp"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/mcp-server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/mcp-server.js"]
+    }
+  },
+  "tools": [
+    { "name": "skill_scanner_scan", "description": "Scan an agent skill directory for malicious or risky content." },
+    { "name": "registry_lookup", "description": "Look up a skill/package in the trust registry." },
+    { "name": "registry_attest", "description": "Attest a skill/package as trusted in the local registry." },
+    { "name": "registry_revoke", "description": "Revoke a prior attestation from the registry." },
+    { "name": "registry_list", "description": "List entries in the local trust registry." },
+    { "name": "action_scanner_decide", "description": "Evaluate a proposed runtime action against policy and return allow, require approval, or block." }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "linux", "win32"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

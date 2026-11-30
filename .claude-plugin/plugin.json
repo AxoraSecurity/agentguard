@@ -1,0 +1,13 @@
+{
+  "name": "agentguard",
+  "version": "1.2.7",
+  "description": "Axora AgentGuard. Local guard for AI agents: AgentGuard DeepScan, runtime evaluation, patrol, checkup, and a local audit log.",
+  "author": {
+    "name": "Axora Security",
+    "url": "https://github.com/AxoraSecurity"
+  },
+  "homepage": "https://github.com/AxoraSecurity/agentguard",
+  "repository": "https://github.com/AxoraSecurity/agentguard",
+  "license": "MIT",
+  "keywords": ["security", "agent-protection", "claude-code", "scanner", "trust-registry"]
+}

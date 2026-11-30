@@ -1,0 +1,103 @@
+{
+  "name": "@axorasec/agentguard",
+  "version": "1.2.7",
+  "description": "Axora AgentGuard. Local guard for AI agents: AgentGuard DeepScan, runtime evaluation, patrol, checkup, and a local audit log.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "openclaw": {
+    "extensions": [
+      "./dist/openclaw.js"
+    ],
+    "runtimeExtensions": [
+      "./dist/openclaw.js"
+    ]
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh.cordis.patch.yml"
+    }
+  },
+  "bin": {
+    "agentguard": "dist/cli.js",
+    "agentguard-mcp": "dist/mcp-server.js"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prebuild": "npm run clean",
+    "build": "tsc",
+    "build:mcpb": "bash scripts/build-mcpb.sh",
+    "start": "node dist/mcp-server.js",
+    "dev": "tsc -w",
+    "test": "node --test dist/tests/*.test.js",
+    "test:dsh-e2e": "node scripts/test-dsh-plugin-e2e.mjs",
+    "test:dsh-approval": "node scripts/test-dsh-native-approval.mjs",
+    "test:dsh-protect": "node scripts/test-dsh-runtime-protect.mjs",
+    "test:dsh-post-enforcement": "node scripts/test-dsh-post-enforcement.mjs",
+    "test:dsh-lifecycle": "node scripts/test-dsh-plugin-lifecycle.mjs",
+    "test:dsh-package": "node scripts/test-dsh-package.mjs",
+    "benchmark:dsh": "node scripts/dsh-benchmark.mjs",
+    "benchmark:dsh:update": "node scripts/dsh-benchmark.mjs --update",
+    "test:cloud-live": "node --test dist/tests/cloud-live.test.js",
+    "postinstall": "node dist/postinstall.js || true",
+    "prepublishOnly": "npm run build",
+    "test:privacy-live": "node --test dist/tests/privacy-jev-live.test.js"
+  },
+  "keywords": [
+    "claude-code-skill",
+    "agent-skills",
+    "mcp",
+    "security",
+    "ai-agent",
+    "axora",
+    "claude-code",
+    "codex",
+    "scanner",
+    "trust-registry",
+    "hooks"
+  ],
+  "author": "AxoraSecurity",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AxoraSecurity/agentguard.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "commander": "12.1.0",
+    "croner": "10.0.1",
+    "glob": "13.0.6",
+    "open": "10.2.0",
+    "yaml": "2.9.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "@types/node": "22.19.15",
+    "typescript": "5.7.3"
+  },
+  "homepage": "https://github.com/AxoraSecurity/agentguard#readme",
+  "bugs": {
+    "url": "https://github.com/AxoraSecurity/agentguard/issues"
+  },
+  "files": [
+    "dist",
+    "!dist/tests",
+    "docs",
+    "assets/brand",
+    "dsh.cordis.patch.yml",
+    "examples/openclaw-docker",
+    "README.md",
+    "LICENSE",
+    "openclaw.d.ts",
+    "openclaw.js",
+    "openclaw.plugin.json",
+    "skills",
+    "plugins"
+  ]
+}

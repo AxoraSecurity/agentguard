@@ -1,0 +1,19 @@
+{
+  "name": "axora-agentguard",
+  "owner": {
+    "name": "Axora Security",
+    "url": "https://github.com/AxoraSecurity"
+  },
+  "metadata": {
+    "description": "Axora AgentGuard — AI agent security framework",
+    "version": "1.2.7"
+  },
+  "plugins": [
+    {
+      "name": "agentguard",
+      "description": "Local guard for AI agents: AgentGuard DeepScan, runtime evaluation, patrol, checkup, and a local audit log.",
+      "source": "./",
+      "strict": true
+    }
+  ]
+}
